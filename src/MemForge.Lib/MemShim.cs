@@ -1,9 +1,6 @@
 using System;
 using System.IO;
-using System.Runtime.InteropServices;
-using K = Vanara.PInvoke.Kernel32;
 using S = MemForge.Lib.Shimming;
-using Vanara.PInvoke;
 using DevForge.Lib.Tools;
 using System.Text;
 
@@ -28,14 +25,14 @@ namespace MemForge.Lib
         private const int STRUCT_SIZE = OFF_MARKER_END + MARKER_SIZE;
         private const int TX_REGION_SIZE = DWORD_SIZE + DWORD_SIZE + SHM_BUF_SIZE;
 
-        private readonly K.SafeHPROCESS _proc;
+        private readonly ProcRef _proc;
         private readonly IntPtr _baseAddr;
 
         public uint TxAddr { get; set; }
         public uint RxAddr { get; set; }
         public uint EnAddr { get; set; }
 
-        public MemShim(K.SafeHPROCESS proc, IntPtr baseAddr)
+        public MemShim(ProcRef proc, IntPtr baseAddr)
         {
             _proc = proc;
             _baseAddr = baseAddr;

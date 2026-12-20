@@ -4,7 +4,7 @@ using Vanara.PInvoke;
 using System.Text;
 using DevForge.Lib.Modern;
 using MR = MemForge.Lib.MemReader;
-using SP = Vanara.PInvoke.Kernel32.SafeHPROCESS;
+using SP = MemForge.Lib.ProcRef;
 using System.IO;
 using System.Runtime.InteropServices;
 using K = Vanara.PInvoke.Kernel32;

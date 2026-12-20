@@ -10,6 +10,6 @@ namespace DevForge.Lib.High
         public PvArea Area { get; set; }
         [JsonConverter(typeof(PvVerConv))] public PvVer Ver { get; set; }
         public PvChip Chip { get; set; }
-        public ushort Mem { get; set; }
+        public int Mem { get; set; }
     }
 }
