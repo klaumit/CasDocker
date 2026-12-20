@@ -433,3 +433,4 @@ FodyWeavers.xsd
 /src/win_env/
 Thumbs.db
 /src/DevForgeC/*
+/apps/Probe/
