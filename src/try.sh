@@ -3,7 +3,7 @@
 ./build.sh
 
 export WINEPREFIX=$PWD/win_env
-export WINEARCH=win32
+#export WINEARCH=win32
 export WINEDEBUG=-all
 
 cd win_build
@@ -15,7 +15,7 @@ export PRJ="%USERPROFILE%\Projects\MemLink"
 echo 
 echo  ::: Prepare ::: 
 echo 
-$EXE --clean --prepare --build --simulate -i $PRJ
+$EXE --clean --prepare --build -i $PRJ
 
 echo 
 
