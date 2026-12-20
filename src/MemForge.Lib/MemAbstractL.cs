@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Text;
 using DevForge.Lib.Modern;
 
@@ -16,7 +15,7 @@ namespace MemForge.Lib
             var bigPattern1 = enc.GetBytes("###ML_10").SwapEndian();
             var bigPattern2 = enc.GetBytes("###ML_A0").SwapEndian();
             var mem = new FileStream($"/proc/{pid}/mem", FileMode.Open, FileAccess.Read);
-            var found = new List<Tuple<MemShim, ByteOrder, int>>();
+            var found = new List<Tuple<MemShim, ByteOrder>>();
             foreach (var r in MemReaderL.EnumRegions(pid))
             {
                 if (r.Size < 4096 || r.Size > 67829760)
@@ -41,13 +40,12 @@ namespace MemForge.Lib
                     if (!shim.IsValid())
                         continue;
                     var order = k < 2 ? ByteOrder.BigEndian : ByteOrder.LittleEndian;
-                    found.Add(Tuple.Create(shim, order, shim.Liveness));
+                    found.Add(Tuple.Create(shim, order));
                 }
             }
             mem.Dispose();
-            var tuple = found.OrderByDescending(f => f.Item3).FirstOrDefault();
-            if (tuple == null) throw new InvalidOperationException("No one found!");
-            MemoryFactory.Queue.Add(Tuple.Create(tuple.Item1, tuple.Item2));
+            foreach (var tuple in found)
+                MemoryFactory.Queue.Add(Tuple.Create(tuple.Item1, tuple.Item2));
         }
     }
 }
